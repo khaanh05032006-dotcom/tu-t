@@ -4,13 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>9.3.1. Cơ sở lý thuyết và Xây dựng phương pháp (Derivation of Method)</title>
-    <!-- Cấu hình MathJax 3 để render công thức toán học chuẩn LaTeX -->
     <script>
         window.MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                tags: 'none'
+                processEscapes: true
             },
             options: {
                 skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
@@ -181,7 +180,7 @@
         </div>
 
         <p>
-            trong đó $A$ được gọi là <strong>ma trận trộn</strong> (<em>mixing matrix</em>) và được giả định là khả nghịch. Lưu ý rằng cách biểu diễn phương trình như trên không bị giới hạn ở trường hợp chỉ có hai bộ thu. Thực tế, khi xây dựng phương pháp này, bài toán giả định có $m$ nguồn tín hiệu và $m$ bộ thu. Theo đó, $s_i = (s_{i1}, s_{i2}, \dots, s_{im})^T$ là vectơ $m$ chiều chứa giá trị của các nguồn tại thời điểm $t_i$, $x_i = (x_{i1}, x_{i2}, \dots, x_{im})^T$ là vectơ $m$ chiều chứa các giá trị quan sát được tại thời điểm $t_i$, và ma trận trộn $A$ có kích thước $m 	imes m$.
+            trong đó $A$ được gọi là <strong>ma trận trộn</strong> (<em>mixing matrix</em>) và được giả định là khả nghịch. Lưu ý rằng cách biểu diễn phương trình như trên không bị giới hạn ở trường hợp chỉ có hai bộ thu. Thực tế, khi xây dựng phương pháp này, bài toán giả định có $m$ nguồn tín hiệu và $m$ bộ thu. Theo đó, $s_i = (s_{i1}, s_{i2}, \dots, s_{im})^T$ là vectơ $m$ chiều chứa giá trị của các nguồn tại thời điểm $t_i$, $x_i = (x_{i1}, x_{i2}, \dots, x_{im})^T$ là vectơ $m$ chiều chứa các giá trị quan sát được tại thời điểm $t_i$, và ma trận trộn $A$ có kích thước $m \times m$.
         </p>
 
         <p>
@@ -193,7 +192,7 @@
         </p>
 
         <div class="equation-block">
-            <div class="equation-content">$$x_M = rac{1}{n}\sum_{i=1}^{n} x_i$$</div>
+            <div class="equation-content">$$x_M = \frac{1}{n}\sum_{i=1}^{n} x_i$$</div>
         </div>
 
         <p>
@@ -210,7 +209,7 @@
         </p>
 
         <div class="equation-block">
-            <div class="equation-content">$$rac{1}{n}\sum_{i=1}^{n} s_i^* = 0$$</div>
+            <div class="equation-content">$$\frac{1}{n}\sum_{i=1}^{n} s_i^* = 0$$</div>
             <div class="equation-number">(9.29)</div>
         </div>
 
@@ -239,9 +238,9 @@
                         <td>$x_2^* = (x_{21}^*, x_{22}^*, \dots, x_{2m}^*)$</td>
                     </tr>
                     <tr>
-                        <td>$ dots$</td>
-                        <td>$ dots$</td>
-                        <td>$ dots$</td>
+                        <td>$\vdots$</td>
+                        <td>$\vdots$</td>
+                        <td>$\vdots$</td>
                     </tr>
                     <tr>
                         <td>$t_n$</td>
@@ -261,7 +260,7 @@
 
         <div class="equation-block">
             <div class="equation-content">
-                $$xx^T \equiv  egin{pmatrix} x_1^2 & x_1 x_2 & x_1 x_3 & \cdots & x_1 x_m \ x_1 x_2 & x_2^2 & x_2 x_3 & \cdots & x_2 x_m \  dots &  dots &  dots & \ddots &  dots \ x_1 x_m & x_2 x_m & x_3 x_m & \cdots & x_m^2 \end{pmatrix}$$
+                $$xx^T \equiv \begin{pmatrix} x_1^2 & x_1 x_2 & x_1 x_3 & \cdots & x_1 x_m \\ x_1 x_2 & x_2^2 & x_2 x_3 & \cdots & x_2 x_m \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ x_1 x_m & x_2 x_m & x_3 x_m & \cdots & x_m^2 \end{pmatrix}$$
             </div>
         </div>
 
@@ -278,12 +277,12 @@
         </p>
 
         <div class="equation-block">
-            <div class="equation-content">$$rac{1}{n}\sum_{i=1}^{n} s_i^* (s_i^*)^T = I$$</div>
+            <div class="equation-content">$$\frac{1}{n}\sum_{i=1}^{n} s_i^* (s_i^*)^T = I$$</div>
             <div class="equation-number">(9.30)</div>
         </div>
 
         <p>
-            trong đó $I$ là ma trận đơn vị kích thước $m 	imes m$. Lý do thực tế để đưa ra giả định này là nó giúp bài toán trở nên giải được. Trong thống kê, quá trình này được gọi là <strong>làm trắng</strong> dữ liệu nguồn (<em>whitening</em>), có tác dụng khử sự tương quan giữa các thành phần tín hiệu đầu vào. Việc làm trắng một tập dữ liệu cho trước không quá phức tạp; các bước thực hiện cụ thể được trình bày trong Bài tập 9.3.
+            trong đó $I$ là ma trận đơn vị kích thước $m \times m$. Lý do thực tế để đưa ra giả định này là nó giúp bài toán trở nên giải được. Trong thống kê, quá trình này được gọi là <strong>làm trắng</strong> dữ liệu nguồn (<em>whitening</em>), có tác dụng khử sự tương quan giữa các thành phần tín hiệu đầu vào. Việc làm trắng một tập dữ liệu cho trước không quá phức tạp; các bước thực hiện cụ thể được trình bày trong Bài tập 9.3.
         </p>
 
         <p>
@@ -295,17 +294,16 @@
         </div>
 
         <p>
-            trong đó $U$ là ma trận trực giao kích thước $m 	imes m$, $V$ là ma trận trực giao kích thước $m 	imes m$, và $\Sigma$ là ma trận đường chéo kích thước $m 	imes m$. Cách phân tích này thoạt nhìn có vẻ làm bài toán phức tạp hơn vì thay vì tìm một ma trận $A$, giờ đây ta phải tìm tới ba ma trận. Tuy nhiên, từ phương trình (9.28), ta có biến đổi sau:
+            trong đó $U$ là ma trận trực giao kích thước $m \times m$, $V$ là ma trận trực giao kích thước $m \times m$, và $\Sigma$ là ma trận đường chéo kích thước $m \times m$. Cách phân tích này thoạt nhìn có vẻ làm bài toán phức tạp hơn vì thay vì tìm một ma trận $A$, giờ đây ta phải tìm tới ba ma trận. Tuy nhiên, từ phương trình (9.28), ta có biến đổi sau:
         </p>
 
         <div class="equation-block">
             <div class="equation-content">
-                $$ egin{aligned}
-                rac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T &= rac{1}{n}\sum_{i=1}^{n} (As_i^*)(As_i^*)^T \
-                &= rac{1}{n}\sum_{i=1}^{n} A(s_i^*)(s_i^*)^T A^T \
-                &= A \left( rac{1}{n}\sum_{i=1}^{n} s_i^* (s_i^*)^T 
-ight) A^T \
-                &= (U\Sigma V^T)(U\Sigma V^T)^T \
+                $$\begin{aligned}
+                \frac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T &= \frac{1}{n}\sum_{i=1}^{n} (As_i^*)(As_i^*)^T \\
+                &= \frac{1}{n}\sum_{i=1}^{n} A(s_i^*)(s_i^*)^T A^T \\
+                &= A \left( \frac{1}{n}\sum_{i=1}^{n} s_i^* (s_i^*)^T \right) A^T \\
+                &= (U\Sigma V^T)(U\Sigma V^T)^T \\
                 &= U\Sigma^2 U^T
                 \end{aligned}$$
             </div>
@@ -317,7 +315,7 @@ ight) A^T \
         </p>
 
         <div class="equation-block">
-            <div class="equation-content">$$rac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T = Q D Q^T$$</div>
+            <div class="equation-content">$$\frac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T = Q D Q^T$$</div>
             <div class="equation-number">(9.32)</div>
         </div>
 
@@ -330,7 +328,7 @@ ight) A^T \
         </p>
 
         <div class="equation-block">
-            <div class="equation-content">$$U = Q \quad 	ext{và} \quad \Sigma = D^{1/2}$$</div>
+            <div class="equation-content">$$U = Q \quad \text{và} \quad \Sigma = D^{1/2}$$</div>
         </div>
 
         <p>
@@ -338,16 +336,16 @@ ight) A^T \
         </p>
 
         <p>
-            Tổng các tích ngoài trong (9.32) đóng vai trò trung tâm trong toàn bộ phép phân tích và có thể được viết lại dưới nhiều dạng khác nhau. Cụ thể, gọi $X^*$ là ma trận dữ liệu đã quy tâm kích thước $n 	imes m$ (như trong Bảng 9.5). Không khó để chứng minh rằng:
+            Tổng các tích ngoài trong (9.32) đóng vai trò trung tâm trong toàn bộ phép phân tích và có thể được viết lại dưới nhiều dạng khác nhau. Cụ thể, gọi $X^*$ là ma trận dữ liệu đã quy tâm kích thước $n \times m$ (như trong Bảng 9.5). Không khó để chứng minh rằng:
         </p>
 
         <div class="equation-block">
-            <div class="equation-content">$$rac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T = rac{1}{n} (X^*)^T X^*$$</div>
+            <div class="equation-content">$$\frac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T = \frac{1}{n} (X^*)^T X^*$$</div>
             <div class="equation-number">(9.33)</div>
         </div>
 
         <div class="note-box">
-            <strong>Lưu ý về ký hiệu chuyển vị ở phương trình (9.33):</strong> Với $X^*$ có kích thước $n 	imes m$ ($n$ dòng thời điểm, $m$ cột biến số) và mỗi $x_i^*$ là vectơ cột $m 	imes 1$, ma trận hiệp phương sai kích thước $m 	imes m$ phải có dạng $rac{1}{n}(X^*)^T X^*$ (trong sách gốc có sự nhầm lẫn ký hiệu in ấn thành $rac{1}{n}X^*(X^*)^T$).
+            <strong>Lưu ý về ký hiệu chuyển vị ở phương trình (9.33):</strong> Với $X^*$ có kích thước $n \times m$ ($n$ dòng thời điểm, $m$ cột biến số) và mỗi $x_i^*$ là vectơ cột $m \times 1$, ma trận hiệp phương sai kích thước $m \times m$ phải có dạng $\frac{1}{n}(X^*)^T X^*$ (trong sách gốc có sự nhầm lẫn ký hiệu in ấn thành $\frac{1}{n}X^*(X^*)^T$).
         </div>
 
         <p>
@@ -356,7 +354,7 @@ ight) A^T \
 
         <div class="equation-block">
             <div class="equation-content">
-                $$rac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T = rac{1}{n}  egin{pmatrix} c_1^* \cdot c_1^* & c_1^* \cdot c_2^* & c_1^* \cdot c_3^* & \cdots & c_1^* \cdot c_m^* \ c_2^* \cdot c_1^* & c_2^* \cdot c_2^* & c_2^* \cdot c_3^* & \cdots & c_2^* \cdot c_m^* \  dots &  dots &  dots & \ddots &  dots \ c_m^* \cdot c_1^* & c_m^* \cdot c_2^* & c_m^* \cdot c_3^* & \cdots & c_m^* \cdot c_m^* \end{pmatrix}$$
+                $$\frac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T = \frac{1}{n} \begin{pmatrix} c_1^* \cdot c_1^* & c_1^* \cdot c_2^* & c_1^* \cdot c_3^* & \cdots & c_1^* \cdot c_m^* \\ c_2^* \cdot c_1^* & c_2^* \cdot c_2^* & c_2^* \cdot c_3^* & \cdots & c_2^* \cdot c_m^* \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ c_m^* \cdot c_1^* & c_m^* \cdot c_2^* & c_m^* \cdot c_3^* & \cdots & c_m^* \cdot c_m^* \end{pmatrix}$$
             </div>
             <div class="equation-number">(9.34)</div>
         </div>
@@ -367,3 +365,4 @@ ight) A^T \
     </div>
 </body>
 </html>
+Bạn
