@@ -1,11 +1,369 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>9.3.1. Cơ sở lý thuyết và Xây dựng phương pháp (Derivation of Method)</title>
+    <!-- Cấu hình MathJax 3 để render công thức toán học chuẩn LaTeX -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                tags: 'none'
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --text-color: #1f2937;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --highlight-bg: #eff6ff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.75;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 32px 16px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 48px 56px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 12px;
+            margin-top: 0;
+            margin-bottom: 28px;
+            line-height: 1.3;
+        }
+
+        p {
+            margin-bottom: 18px;
+            text-align: justify;
+        }
+
+        .equation-block {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 22px 0;
+            padding: 12px 20px;
+            background-color: #fafbfc;
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 0 6px 6px 0;
+            overflow-x: auto;
+        }
+
+        .equation-content {
+            flex: 1;
+            text-align: center;
+            padding: 0 12px;
+        }
+
+        .equation-number {
+            font-weight: 600;
+            color: #475569;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        .table-wrapper {
+            margin: 32px 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        .table-caption {
+            font-size: 0.9rem;
+            color: #475569;
+            text-align: center;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .note-box {
+            background-color: var(--highlight-bg);
+            border-left: 4px solid var(--primary-color);
+            padding: 14px 18px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.94rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 28px 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .equation-block {
+                padding: 10px 12px;
+            }
+        }
+
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .equation-block {
+                background-color: transparent;
+                border-left: none;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>NHÓC IS A TUẤT</h1>
+    <div class="container">
+        <h1>9.3.1. Cơ sở lý thuyết và Xây dựng phương pháp (Derivation of Method)</h1>
+
+        <p>
+            Dạng tổng quát của tập dữ liệu được trình bày trong Bảng 9.5. Giả thiết đặt ra là tại mỗi thời điểm $t = t_i$, tín hiệu thu được và tín hiệu nguồn có mối liên hệ như trong phương trình (9.26). Mối quan hệ này có thể được biểu diễn dưới dạng ma trận như sau:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$x_i = A s_i$$</div>
+            <div class="equation-number">(9.27)</div>
+        </div>
+
+        <p>
+            trong đó $A$ được gọi là <strong>ma trận trộn</strong> (<em>mixing matrix</em>) và được giả định là khả nghịch. Lưu ý rằng cách biểu diễn phương trình như trên không bị giới hạn ở trường hợp chỉ có hai bộ thu. Thực tế, khi xây dựng phương pháp này, bài toán giả định có $m$ nguồn tín hiệu và $m$ bộ thu. Theo đó, $s_i = (s_{i1}, s_{i2}, \dots, s_{im})^T$ là vectơ $m$ chiều chứa giá trị của các nguồn tại thời điểm $t_i$, $x_i = (x_{i1}, x_{i2}, \dots, x_{im})^T$ là vectơ $m$ chiều chứa các giá trị quan sát được tại thời điểm $t_i$, và ma trận trộn $A$ có kích thước $m 	imes m$.
+        </p>
+
+        <p>
+            Mục tiêu của bài toán là tìm ma trận $A$ thông qua các vectơ quan sát $x_i$. Trong phần suy diễn dưới đây, ít nhất là ở bước đầu, quá trình tính toán sẽ sử dụng toàn bộ các giá trị dữ liệu. Tuy nhiên, khi triển khai sâu hơn phương pháp, ta sẽ thấy chỉ cần một tập con của dữ liệu là đủ để xác định $A$. Điều này đặc biệt quan trọng vì các tập dữ liệu trong thực tế thường có kích thước khổng lồ, khiến việc tìm ma trận trộn bằng toàn bộ dữ liệu gần như bất khả thi về mặt chi phí tính toán.
+        </p>
+
+        <p>
+            Tương tự như trong Phân tích thành phần chính (PCA), dữ liệu sẽ được <strong>quy tâm</strong> (<em>centered</em>) bằng cách đặt $x_i^* = x_i - x_M$, với:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$x_M = rac{1}{n}\sum_{i=1}^{n} x_i$$</div>
+        </div>
+
+        <p>
+            Khi đó, phương trình (9.27) trở thành:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$x_i^* = A s_i^*$$</div>
+            <div class="equation-number">(9.28)</div>
+        </div>
+
+        <p>
+            trong đó $s_i^* = s_i - s_M$ và $x_M = A s_M$. Lưu ý rằng vì $A$ là ma trận khả nghịch nên ta suy ra:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$rac{1}{n}\sum_{i=1}^{n} s_i^* = 0$$</div>
+            <div class="equation-number">(9.29)</div>
+        </div>
+
+        <p>
+            Nói cách khác, các tín hiệu nguồn sau khi quy tâm sẽ có giá trị trung bình bằng $0$.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Thời điểm</th>
+                        <th>Dữ liệu chuỗi thời gian gốc ($x_1, x_2, \dots, x_m$)</th>
+                        <th>Dữ liệu đã quy tâm ($x_1^*, x_2^*, \dots, x_m^*$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>$t_1$</td>
+                        <td>$x_1 = (x_{11}, x_{12}, \dots, x_{1m})$</td>
+                        <td>$x_1^* = (x_{11}^*, x_{12}^*, \dots, x_{1m}^*)$</td>
+                    </tr>
+                    <tr>
+                        <td>$t_2$</td>
+                        <td>$x_2 = (x_{21}, x_{22}, \dots, x_{2m})$</td>
+                        <td>$x_2^* = (x_{21}^*, x_{22}^*, \dots, x_{2m}^*)$</td>
+                    </tr>
+                    <tr>
+                        <td>$ dots$</td>
+                        <td>$ dots$</td>
+                        <td>$ dots$</td>
+                    </tr>
+                    <tr>
+                        <td>$t_n$</td>
+                        <td>$x_n = (x_{n1}, x_{n2}, \dots, x_{nm})$</td>
+                        <td>$x_n^* = (x_{n1}^*, x_{n2}^*, \dots, x_{nm}^*)$</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="table-caption">
+                Bảng 9.5: Dữ liệu chuỗi thời gian gốc $x_1, x_2, \dots, x_m$ ở bên trái và các giá trị đã quy tâm tương ứng $x_1^*, x_2^*, \dots, x_m^*$ ở bên phải.
+            </div>
+        </div>
+
+        <p>
+            Tiếp theo, các giá trị dữ liệu cũng sẽ được <strong>chuẩn hóa tỷ lệ</strong> nhưng không theo cách thông thường như trong PCA. Để thực hiện điều này, lời giải sẽ được tìm thông qua phép <strong>phân tích giá trị suy biến (SVD)</strong>. Như đã trình bày ở Mục 4.5.2, phép phân tích SVD liên quan đến các trị riêng và vectơ riêng của một ma trận có dạng $AA^T$. Điều này đòi hỏi ta phải xét các ma trận $x^*(x^*)^T$ và $s^*(s^*)^T$, được gọi là các <strong>tích ngoài</strong> (<em>outer products</em>). Nhắc lại rằng, với một vectơ $x = (x_1, x_2, \dots, x_m)^T$, tích ngoài của nó được định nghĩa là:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">
+                $$xx^T \equiv  egin{pmatrix} x_1^2 & x_1 x_2 & x_1 x_3 & \cdots & x_1 x_m \ x_1 x_2 & x_2^2 & x_2 x_3 & \cdots & x_2 x_m \  dots &  dots &  dots & \ddots &  dots \ x_1 x_m & x_2 x_m & x_3 x_m & \cdots & x_m^2 \end{pmatrix}$$
+            </div>
+        </div>
+
+        <p>
+            Ngoài ra, như đã đề cập trước đó, nghiệm của bài toán này không duy nhất. Một cách để thấy rõ điều này là viết lại phương trình (9.28) dưới dạng:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$x^* = (AC^{-1})(Cs^*)$$</div>
+        </div>
+
+        <p>
+            trong đó $C$ là một ma trận khả nghịch bất kỳ. Điều này có nghĩa là nếu $(A, s^*)$ là một cặp nghiệm thì $(AC^{-1}, Cs^*)$ cũng là một cặp nghiệm hợp lệ. Trong số nhiều nghiệm khả dĩ của bài toán, ta sẽ tìm một nghiệm được chuẩn hóa sao cho:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$rac{1}{n}\sum_{i=1}^{n} s_i^* (s_i^*)^T = I$$</div>
+            <div class="equation-number">(9.30)</div>
+        </div>
+
+        <p>
+            trong đó $I$ là ma trận đơn vị kích thước $m 	imes m$. Lý do thực tế để đưa ra giả định này là nó giúp bài toán trở nên giải được. Trong thống kê, quá trình này được gọi là <strong>làm trắng</strong> dữ liệu nguồn (<em>whitening</em>), có tác dụng khử sự tương quan giữa các thành phần tín hiệu đầu vào. Việc làm trắng một tập dữ liệu cho trước không quá phức tạp; các bước thực hiện cụ thể được trình bày trong Bài tập 9.3.
+        </p>
+
+        <p>
+            Giả sử có $m$ nguồn tín hiệu và $m$ bộ thu, khi đó áp dụng phân tích SVD, ta có thể biểu diễn:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$A = U\Sigma V^T$$</div>
+        </div>
+
+        <p>
+            trong đó $U$ là ma trận trực giao kích thước $m 	imes m$, $V$ là ma trận trực giao kích thước $m 	imes m$, và $\Sigma$ là ma trận đường chéo kích thước $m 	imes m$. Cách phân tích này thoạt nhìn có vẻ làm bài toán phức tạp hơn vì thay vì tìm một ma trận $A$, giờ đây ta phải tìm tới ba ma trận. Tuy nhiên, từ phương trình (9.28), ta có biến đổi sau:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">
+                $$ egin{aligned}
+                rac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T &= rac{1}{n}\sum_{i=1}^{n} (As_i^*)(As_i^*)^T \
+                &= rac{1}{n}\sum_{i=1}^{n} A(s_i^*)(s_i^*)^T A^T \
+                &= A \left( rac{1}{n}\sum_{i=1}^{n} s_i^* (s_i^*)^T 
+ight) A^T \
+                &= (U\Sigma V^T)(U\Sigma V^T)^T \
+                &= U\Sigma^2 U^T
+                \end{aligned}$$
+            </div>
+            <div class="equation-number">(9.31)</div>
+        </div>
+
+        <p>
+            Nhận thấy mỗi tích ngoài $x_i^*(x_i^*)^T$ là một ma trận đối xứng, do đó vế trái của phương trình trên cũng là một ma trận đối xứng. Ta cũng có thể chứng minh rằng các trị riêng của nó luôn không âm, nghĩa là nó là một <strong>ma trận nửa xác định dương</strong>. Vì vậy, theo Định lý 4.7 (Mục 4.5.2), ma trận này có phân tích SVD dưới dạng:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$rac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T = Q D Q^T$$</div>
+            <div class="equation-number">(9.32)</div>
+        </div>
+
+        <p>
+            trong đó $D$ là ma trận đường chéo gồm các phần tử không âm, và $Q$ là một ma trận trực giao. Ta cũng có thể giả sử rằng $Q$ là ma trận trực giao chính quy (trực chuẩn với $\det(Q) = +1$), nghĩa là về mặt hình học nó tương ứng với một phép quay, và $D$ là ma trận đường chéo của các giá trị kỳ dị.
+        </p>
+
+        <p>
+            Điểm mấu chốt là cả hai ma trận $D$ và $Q$ đều đã biết hoặc có thể tính toán trực tiếp từ tập dữ liệu quan sát. So sánh (9.31) và (9.32), ta thấy có thể xác định ngay được hai trong số ba ma trận thành phần của $A$. Cụ thể, ta chọn:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$U = Q \quad 	ext{và} \quad \Sigma = D^{1/2}$$</div>
+        </div>
+
+        <p>
+            Trong biểu thức sau, vì $D$ là ma trận đường chéo có các phần tử trên đường chéo là $d_i$, nên $D^{1/2}$ là ma trận đường chéo có các phần tử tương ứng là $\sqrt{d_i}$. Để phép biến đổi tiếp theo thực hiện được, ta cần $D$ phải khả nghịch, điều này đòi hỏi dữ liệu phải thỏa mãn tất cả các giá trị $d_i > 0$. Theo Định lý 4.8, điều kiện này được đảm bảo nếu các cột của ma trận dữ liệu đã chuẩn hóa là độc lập tuyến tính, tức là ma trận có hạng bằng $m$.
+        </p>
+
+        <p>
+            Tổng các tích ngoài trong (9.32) đóng vai trò trung tâm trong toàn bộ phép phân tích và có thể được viết lại dưới nhiều dạng khác nhau. Cụ thể, gọi $X^*$ là ma trận dữ liệu đã quy tâm kích thước $n 	imes m$ (như trong Bảng 9.5). Không khó để chứng minh rằng:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">$$rac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T = rac{1}{n} (X^*)^T X^*$$</div>
+            <div class="equation-number">(9.33)</div>
+        </div>
+
+        <div class="note-box">
+            <strong>Lưu ý về ký hiệu chuyển vị ở phương trình (9.33):</strong> Với $X^*$ có kích thước $n 	imes m$ ($n$ dòng thời điểm, $m$ cột biến số) và mỗi $x_i^*$ là vectơ cột $m 	imes 1$, ma trận hiệp phương sai kích thước $m 	imes m$ phải có dạng $rac{1}{n}(X^*)^T X^*$ (trong sách gốc có sự nhầm lẫn ký hiệu in ấn thành $rac{1}{n}X^*(X^*)^T$).
+        </div>
+
+        <p>
+            Vế phải của phương trình trên được gọi là <strong>ma trận hiệp phương sai</strong> (<em>covariance matrix</em>) của $X^*$. Một công thức hữu ích khác được suy ra trực tiếp từ biểu thức này là:
+        </p>
+
+        <div class="equation-block">
+            <div class="equation-content">
+                $$rac{1}{n}\sum_{i=1}^{n} x_i^* (x_i^*)^T = rac{1}{n}  egin{pmatrix} c_1^* \cdot c_1^* & c_1^* \cdot c_2^* & c_1^* \cdot c_3^* & \cdots & c_1^* \cdot c_m^* \ c_2^* \cdot c_1^* & c_2^* \cdot c_2^* & c_2^* \cdot c_3^* & \cdots & c_2^* \cdot c_m^* \  dots &  dots &  dots & \ddots &  dots \ c_m^* \cdot c_1^* & c_m^* \cdot c_2^* & c_m^* \cdot c_3^* & \cdots & c_m^* \cdot c_m^* \end{pmatrix}$$
+            </div>
+            <div class="equation-number">(9.34)</div>
+        </div>
+
+        <p>
+            trong đó $c_1^*, c_2^*, \dots, c_m^*$ là các vectơ $n$ chiều tương ứng với $m$ cột của ma trận $X^*$. Trong đại số tuyến tính, ma trận này được gọi là <strong>ma trận Gram</strong> (<em>Gram matrix</em>). Mặc dù công thức (9.34) trông cồng kềnh hơn (9.33), nhưng trên thực tế nó lại tối ưu hơn khi lập trình tính toán ma trận hiệp phương sai.
+        </p>
+    </div>
 </body>
 </html>
